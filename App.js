@@ -1,11 +1,13 @@
 import { ActivityIndicator, TextInput, StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 import Loading from './components/shared/Loading'
+import NetworkError from "./components/shared/NetworkError";
 
 export default function App() {
   const [courses, setCourses] = useState([]);
   const [keyword, setKeyword] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   /**
   * 获取搜索接口课程数据
@@ -19,6 +21,8 @@ export default function App() {
       const { data } = await res.json()
       setCourses(data.courses)
       console.log('获取到的数据是：', data.courses);
+    } catch {
+      setError(true)
     } finally {
       setLoading(false)
     }
@@ -28,8 +32,14 @@ export default function App() {
     fetchData()
   }, [keyword])
 
+  // 加载中
   if (loading) {
     return <Loading />
+  }
+
+  // 网络错误
+  if (error) {
+    return <NetworkError />
   }
 
   return (
