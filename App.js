@@ -1,24 +1,36 @@
-import { TextInput, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, TextInput, StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
+import Loading from './components/shared/Loading'
 
 export default function App() {
   const [courses, setCourses] = useState([]);
-  const [keyword, setKeyword] = useState('')
+  const [keyword, setKeyword] = useState('');
+  const [loading, setLoading] = useState(true);
 
   /**
   * 获取搜索接口课程数据
   * @returns {Promise<void>}
   */
   const fetchData = async () => {
-    const res = await fetch(`http://192.168.0.66:3000/search?q=${keyword}`)
-    const { data } = await res.json()
-    setCourses(data.courses)
-    console.log('获取到的数据是：', data.courses);
+    try {
+      // 延迟 2 秒
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      const res = await fetch(`http://192.168.0.66:3000/search?q=${keyword}`)
+      const { data } = await res.json()
+      setCourses(data.courses)
+      console.log('获取到的数据是：', data.courses);
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
     fetchData()
   }, [keyword])
+
+  if (loading) {
+    return <Loading />
+  }
 
   return (
     <View style={styles.container}>
