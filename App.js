@@ -1,15 +1,16 @@
-import { Button, StyleSheet, Text, View } from "react-native";
+import { TextInput, StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 
 export default function App() {
   const [courses, setCourses] = useState([]);
+  const [keyword, setKeyword] = useState('')
 
   /**
   * 获取搜索接口课程数据
   * @returns {Promise<void>}
   */
   const fetchData = async () => {
-    const res = await fetch('http://192.168.0.66:3000/search')
+    const res = await fetch(`http://192.168.0.66:3000/search?q=${keyword}`)
     const { data } = await res.json()
     setCourses(data.courses)
     console.log('获取到的数据是：', data.courses);
@@ -17,16 +18,17 @@ export default function App() {
 
   useEffect(() => {
     fetchData()
-  }, [])
+  }, [keyword])
 
   return (
     <View style={styles.container}>
+      <Text>您搜索的关键词是：{keyword}</Text>
+      <TextInput placeholder="请输入关键词" style={styles.input} onChangeText={text => setKeyword(text)} defaultValue={keyword} />
       {
         courses.map((course) => (
           <Text key={course.id}>{course.name}</Text>
         ))
       }
-      <Button title="fetch" onPress={fetchData} />
     </View >
   );
 }
@@ -39,4 +41,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  input: {
+    height: 40,
+    width: 300,
+    margin: 12,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 5,
+  }
 });
