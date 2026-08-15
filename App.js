@@ -1,5 +1,5 @@
 import { Button, StyleSheet, Text, View } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function App() {
   const [courses, setCourses] = useState([]);
@@ -15,6 +15,9 @@ export default function App() {
     console.log('获取到的数据是：', data.courses);
   }
 
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   return (
     <View style={styles.container}>
