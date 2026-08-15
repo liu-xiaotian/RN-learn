@@ -32,6 +32,13 @@ export default function App() {
     fetchData()
   }, [keyword])
 
+  // 重新加载
+  const onReload = async () => {
+    setLoading(true)
+    setError(false)
+    await fetchData()
+  }
+
   // 加载中
   if (loading) {
     return <Loading />
@@ -39,7 +46,7 @@ export default function App() {
 
   // 网络错误
   if (error) {
-    return <NetworkError />
+    return <NetworkError title='🤪唉呀妈呀，网坏了，咋回事呢？' onReload={onReload} />
   }
 
   return (
