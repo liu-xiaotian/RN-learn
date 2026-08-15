@@ -1,29 +1,23 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
   return (
     <View style={styles.container}>
-      <View>
-        <Text style={styles.title}>今天开始，你有信心吗!</Text>
-        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#ff7f6f' }}>今天开始，你有信心吗!</Text>
-        <Text style={[styles.title, { fontWeight: 'bold', fontSize: 33 }]}>look my eyes：</Text>
-      </View>
-      <View>
-        <Text>HELLO React Native</Text>
-      </View>
+      <Text>一共{count}次</Text>
+      <Button title="点我" onPress={() => setCount(count + 1)}></Button>
     </View>
   );
 }
 
-const styles = StyleSheet.create({ // 样式是 js 对象，使用StyleSheet.create来创建
+const styles = StyleSheet.create({
+  // 样式是 js 对象，使用StyleSheet.create来创建
   container: {
     flex: 1,
-    backgroundColor: '#fff', // 样式使用 驼峰法
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff", // 样式使用 驼峰法
+    alignItems: "center",
+    justifyContent: "center",
   },
-  title: {
-    fontSize: 22,
-    color: '#f6f',
-  }
 });
