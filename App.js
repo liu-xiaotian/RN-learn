@@ -1,5 +1,6 @@
 import { ActivityIndicator, TextInput, StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
+import request, { get } from "./utils/request";
 import Loading from './components/shared/Loading'
 import NetworkError from "./components/shared/NetworkError";
 
@@ -17,8 +18,15 @@ export default function App() {
     try {
       // 延迟 2 秒
       await new Promise(resolve => setTimeout(resolve, 2000))
-      const res = await fetch(`http://192.168.0.66:3000/search?q=${keyword}`)
-      const { data } = await res.json()
+      // 使用 request
+      // const { data } = await request(`/search?q=${keyword}`);
+      // const { data } = await request('/search', {
+      //   params: { q: keyword },
+      // });
+
+      // 使用 get
+      // const { data } = await get(`/search?q=${keyword}`);
+      const { data } = await get('/search', { q: keyword });
       setCourses(data.courses)
       console.log('获取到的数据是：', data.courses);
     } catch {
