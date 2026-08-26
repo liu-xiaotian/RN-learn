@@ -1,51 +1,18 @@
 import { ActivityIndicator, TextInput, StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
-import request, { get } from "./utils/request";
 import Loading from './components/shared/Loading'
 import NetworkError from "./components/shared/NetworkError";
+import useFetchData from './hooks/useFetchData';
 
 export default function App() {
-  const [courses, setCourses] = useState([]);
   const [keyword, setKeyword] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
-  /**
-  * 获取搜索接口课程数据
-  * @returns {Promise<void>}
-  */
-  const fetchData = async () => {
-    try {
-      // 延迟 2 秒
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      // 使用 request
-      // const { data } = await request(`/search?q=${keyword}`);
-      // const { data } = await request('/search', {
-      //   params: { q: keyword },
-      // });
+  const { data, loading, error, onReload } = useFetchData(
+    '/search',
+    { q: keyword }
+  );
+  const { courses } = data;
 
-      // 使用 get
-      // const { data } = await get(`/search?q=${keyword}`);
-      const { data } = await get('/search', { q: keyword });
-      setCourses(data.courses)
-      console.log('获取到的数据是：', data.courses);
-    } catch {
-      setError(true)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    fetchData()
-  }, [keyword])
-
-  // 重新加载
-  const onReload = async () => {
-    setLoading(true)
-    setError(false)
-    await fetchData()
-  }
 
   // 加载中
   if (loading) {
