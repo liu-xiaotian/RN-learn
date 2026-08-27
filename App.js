@@ -2,7 +2,8 @@ import { ActivityIndicator, TextInput, StyleSheet, Text, View } from "react-nati
 import { useState, useEffect } from "react";
 import Loading from './components/shared/Loading'
 import NetworkError from "./components/shared/NetworkError";
-import useFetchData from './hooks/useFetchData';
+// import useFetchData from './hooks/useFetchData';
+import useFetchData from './hooks/useReduceFetchData';
 
 export default function App() {
   const [keyword, setKeyword] = useState('');
