@@ -1,53 +1,59 @@
-import { Text, View, StyleSheet } from 'react-native';
-import { createContext, useContext } from 'react'
+import { View, Text, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { RefreshControl } from 'react-native';
 
-// 创建一个 context 对象
-const ThemeContext = createContext();
 
 
-const themes = {
-  light: {
-    backgroundColor: '#fff',
-    color: '#000',
-  },
-  dark: {
-    backgroundColor: '#000',
-    color: '#fff',
-  },
-}
+export default function App() {
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = () => {
+    setRefreshing(true);
 
-export default function A() {
-  // return <B theme={themes.dark} />
-  return (
-    <ThemeContext.Provider value={themes.dark}>
-      <B />
-    </ThemeContext.Provider>
-  )
-}
-
-function B(props) {
-  // const { theme } = props;
-
-  // return <C theme={theme} />
-  return <C />
-}
-
-function C(props) {
-  // const { theme } = props;
-  // 使用useContext，就能直接读取到A组件中传递过来的value了
-  const theme = useContext(ThemeContext)
+    // 模拟重新读取接口
+    console.log('开始读取接口了');
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
-      <Text style={{ color: theme.color, fontSize: 30 }}>beijing</Text>
-    </View>
-  )
-}
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <ScrollView
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={'#1f99b0'} />
+          }>
+          <Text style={styles.content}>
+            君不见黄河之水天上来，奔流到海不复回。
+            君不见高堂明镜悲白发，朝如青丝暮成雪。
+            人生得意须尽欢，莫使金樽空对月。
+            天生我材必有用，千金散尽还复来。
+            烹羊宰牛且为乐，会须一饮三百杯。
+            岑夫子，丹丘生，将进酒，杯莫停。
+            与君歌一曲，请君为我倾耳听。
+            钟鼓馔玉不足贵，但愿长醉不愿醒。
+            古来圣贤皆寂寞，惟有饮者留其名。
+            陈王昔时宴平乐，斗酒十千恣欢谑。
+            主人何为言少钱，径须沽取对君酌。
+            五花马、千金裘，
+            呼儿将出换美酒，与尔同销万古愁。
+          </Text>
+        </ScrollView>
+      </SafeAreaView>
+
+    </SafeAreaProvider>
+
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff'
   },
+  content: {
+    fontSize: 60
+  }
 });
