@@ -11,6 +11,7 @@
   "dependencies": {
     "expo": "~54.0.35",
     "expo-constants": "~18.0.14",
+    "expo-image": "^57.0.3",
     "expo-linking": "~8.0.12",
     "expo-router": "~6.0.24",
     "expo-status-bar": "~3.0.9",
