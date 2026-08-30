@@ -1,26 +1,27 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link, useRouter, Stack } from 'expo-router';
 
 export default function Index() {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
+      <Stack.Screen options={{ title: '首页' }} />
       <Text style={styles.title}>这里是首页</Text>
 
-      <Link style={styles.link} href="/courses/1">
+      <Link style={styles.link} href="/courses/1?title=Node.js">
         跳转传参（Link）
       </Link>
       <Link
         style={styles.link}
         href={{
           pathname: '/courses/[id]',
-          params: { id: 2 }
+          params: { id: 2, title: 'React Native' }
         }}>
         跳转传参（Link 使用 params）
       </Link>
 
-      <TouchableOpacity onPress={() => router.navigate('/courses/3')}>
+      <TouchableOpacity onPress={() => router.navigate('/courses/3?title=Vue.js')}>
         <Text style={styles.buttonText}>
           跳转传参（navigate ）
         </Text>
@@ -28,7 +29,7 @@ export default function Index() {
 
       <TouchableOpacity onPress={() => router.navigate({
         pathname: '/courses/[id]',
-        params: { id: 4 }
+        params: { id: 4, title: '微信小程序' }
       })}>
         <Text style={styles.buttonText}>
           跳转传参（navigate 使用 params ）

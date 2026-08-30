@@ -1,14 +1,21 @@
-import { View, Text, StyleSheet } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useLocalSearchParams, Stack, useNavigation } from 'expo-router';
 
 export default function Course() {
-  const { id } = useLocalSearchParams();
+  const { id, title } = useLocalSearchParams();
+
+  const navigate = useNavigation()
 
   return (
     <View style={styles.container}>
+      <Stack.Screen options={{ title: title }} />
       <Text style={styles.title}>这里是课程页</Text>
 
       <Text style={styles.info}>课程ID: {id}</Text>
+
+      <TouchableOpacity onPress={() => navigate.setOptions({ title: '不错的' })}>
+        <Text style={styles.buttonText}>修改标题</Text>
+      </TouchableOpacity>
     </View>
   );
 }
