@@ -1,23 +1,23 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
 
 export default function Index() {
+  const router = useRouter();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>这里是首页</Text>
-
-      <Link href="/details" style={styles.link}>
-        跳转到详情页（Link）
-      </Link>
-
-      <Link href="/details" asChild>
-        <TouchableOpacity>
-          <Text style={styles.buttonText}>
-            跳转到详情页（Link + asChild）
-          </Text>
-        </TouchableOpacity>
-      </Link>
-    </View>
+      <TouchableOpacity onPress={() => router.navigate('/details')}>
+        <Text style={styles.buttonText}>
+          跳转（navigate）
+        </Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => router.replace('/details')}>
+        <Text style={styles.buttonText}>
+          替换（replace）
+        </Text>
+      </TouchableOpacity>
+    </View >
   );
 }
 
@@ -33,14 +33,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#e29447',
   },
-  link: {
-    marginTop: 20,
-    fontSize: 20,
-    color: '#1f99b0',
-  },
   buttonText: {
     marginTop: 20,
-    fontSize: 20,
+    fontSize: 25,
     color: '#ff7f6f',
   },
 });
