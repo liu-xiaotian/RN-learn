@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { useLocalSearchParams, Stack, useNavigation } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
 
 export default function Course() {
   const { id, title } = useLocalSearchParams();
@@ -8,7 +8,7 @@ export default function Course() {
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ title: title }} />
+      {/* <Stack.Screen options={{ title: title }} /> */}
       <Text style={styles.title}>这里是课程页</Text>
 
       <Text style={styles.info}>课程ID: {id}</Text>

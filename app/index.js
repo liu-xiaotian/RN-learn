@@ -1,12 +1,12 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Link, useRouter, Stack } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 
 export default function Index() {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ title: '首页' }} />
+      {/* <Stack.Screen options={{ title: '首页' }} /> */}
       <Text style={styles.title}>这里是首页</Text>
 
       <Link style={styles.link} href="/courses/1?title=Node.js">
