@@ -1,11 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Link } from 'expo-router';
 
-export default function App() {
+export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        欢迎 Expo Router !
-      </Text>
+      <Text style={styles.title}>这里是首页</Text>
+
+      <Link href="/details" style={styles.link}>
+        跳转到详情页（Link）
+      </Link>
+
+      <Link href="/details" asChild>
+        <TouchableOpacity>
+          <Text style={styles.buttonText}>
+            跳转到详情页（Link + asChild）
+          </Text>
+        </TouchableOpacity>
+      </Link>
     </View>
   );
 }
@@ -18,9 +29,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 50,
-    width: 200,
+    fontSize: 40,
     fontWeight: 'bold',
     color: '#e29447',
-  }
+  },
+  link: {
+    marginTop: 20,
+    fontSize: 20,
+    color: '#1f99b0',
+  },
+  buttonText: {
+    marginTop: 20,
+    fontSize: 20,
+    color: '#ff7f6f',
+  },
 });
