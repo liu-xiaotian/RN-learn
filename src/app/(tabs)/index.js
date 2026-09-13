@@ -1,7 +1,11 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
 import { Link, useRouter } from 'expo-router'
+import useFetchData from '@/hooks/useFetchData'
 
 export default function Index() {
+  const url = '/'
+  const { data, loading, error, onRefresh } = useFetchData(url)
+  console.log('首页数据', data, loading, error)
   const router = useRouter()
 
   return (

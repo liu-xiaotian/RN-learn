@@ -8,7 +8,7 @@ import { StyleSheet, TouchableOpacity } from 'react-native'
  */
 function LogoTitle() {
   return (
-    <Image style={styles.logo} contentFit="contain" source={require('../../assets/icon.png')} />
+    <Image style={styles.logo} contentFit="contain" source={require('@/assets/icon.png')} />
   )
 }
 

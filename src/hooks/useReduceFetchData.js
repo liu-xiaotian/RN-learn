@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react'
-import { get } from '../utils/request'
+import { get } from '@/utils/request'
 
 // 初始状态
 const initialState = {

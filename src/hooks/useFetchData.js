@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { get } from '../utils/request'
+import { get } from '@/utils/request'
 
 /**
  * 自定义 Hooks 获取数据
