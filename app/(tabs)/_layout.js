@@ -26,6 +26,15 @@ function HeaderButton(props) {
   );
 }
 
+/**
+ * TabBar 图标组件
+ * @param props
+ */
+function TabBarIcon(props) {
+  return <SimpleLineIcons size={25} {...props} />;
+}
+
+
 export default function TabLayout() {
   return (
     <Tabs
@@ -39,19 +48,29 @@ export default function TabLayout() {
             <HeaderButton name="options" href="/settings" style={styles.headerButton} />
           </>
         ),
+        tabBarActiveTintColor: '#1f99b0', // 设置 TabBar 选中项的颜色
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: '发现' }}
+        options={{
+          title: '发现',
+          tabBarIcon: ({ color }) => <TabBarIcon name="compass" color={color} />,
+        }}
       />
       <Tabs.Screen
         name="videos"
-        options={{ title: '视频课程' }}
+        options={{
+          title: '视频课程',
+          tabBarIcon: ({ color }) => <TabBarIcon name="camrecorder" color={color} />,
+        }}
       />
       <Tabs.Screen
         name="users"
-        options={{ title: '我的' }}
+        options={{
+          title: '我的',
+          tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
+        }}
       />
     </Tabs>
   );
