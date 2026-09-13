@@ -1,4 +1,21 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { TouchableOpacity, View } from 'react-native';
+
+/**
+ * 模态页关闭按钮组件
+ */
+function CloseButton() {
+  const router = useRouter();
+
+  return (
+    <View style={{ padding: 3 }}>
+      <TouchableOpacity onPress={() => router.dismiss()}>
+        <MaterialCommunityIcons name="close" size={30} color="#1f99b0" />
+      </TouchableOpacity>
+    </View>
+  );
+}
 
 export default function Layout() {
   return (
@@ -25,6 +42,16 @@ export default function Layout() {
       <Stack.Screen name="settings/index" options={{ title: '设置' }} />
       <Stack.Screen name="courses/[id]" options={{ title: '课程详情' }} />
       <Stack.Screen name="search/index" options={{ title: '搜索' }} />
+
+      {/* Modal */}
+      <Stack.Screen
+        name="teachers/[id]"
+        options={{
+          presentation: 'modal',
+          title: '老师详情',
+          headerLeft: () => <CloseButton />,
+        }}
+      />
     </Stack>
   );
 }

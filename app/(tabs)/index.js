@@ -35,6 +35,11 @@ export default function Index() {
           跳转传参（navigate 使用 params ）
         </Text>
       </TouchableOpacity>
+
+
+      <Link style={styles.link} href="/teachers/1">
+        打开教师页（Modal）
+      </Link>
     </View>
   );
 }
