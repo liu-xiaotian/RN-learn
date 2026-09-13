@@ -1,12 +1,12 @@
-import { Stack, useRouter } from 'expo-router';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { TouchableOpacity, View } from 'react-native';
+import { Stack, useRouter } from 'expo-router'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
+import { TouchableOpacity, View } from 'react-native'
 
 /**
  * 模态页关闭按钮组件
  */
 function CloseButton() {
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <View style={{ padding: 3 }}>
@@ -14,17 +14,17 @@ function CloseButton() {
         <MaterialCommunityIcons name="close" size={30} color="#1f99b0" />
       </TouchableOpacity>
     </View>
-  );
+  )
 }
 
 export default function Layout() {
   return (
     <Stack
       screenOptions={{
-        title: '',                      // 默认标题为空
-        headerTitleAlign: 'center',     // 安卓标题栏居中
-        animation: 'simple_push',       // 安卓使用左右切屏
-        headerTintColor: '#1f99b0',     // 导航栏中文字、按钮、图标的颜色
+        title: '', // 默认标题为空
+        headerTitleAlign: 'center', // 安卓标题栏居中
+        animation: 'simple_push', // 安卓使用左右切屏
+        headerTintColor: '#1f99b0', // 导航栏中文字、按钮、图标的颜色
         // 标题组件的样式
         headerTitleStyle: {
           fontWeight: '400',
@@ -53,5 +53,5 @@ export default function Layout() {
         }}
       />
     </Stack>
-  );
+  )
 }

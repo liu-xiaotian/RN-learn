@@ -1,5 +1,5 @@
-import { TouchableOpacity, StyleSheet, Text, View } from 'react-native';
-import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
+import { TouchableOpacity, StyleSheet, Text, View } from 'react-native'
+import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons'
 
 export default function NetworkError(props) {
   const title = props.title || '抱歉，网络连接出错了！'
@@ -11,11 +11,12 @@ export default function NetworkError(props) {
       <Text style={styles.title}>{title}</Text>
 
       <TouchableOpacity style={styles.reload}>
-        <Text style={styles.label} onPress={() => onReload()}>重新加载</Text>
+        <Text style={styles.label} onPress={() => onReload()}>
+          重新加载
+        </Text>
       </TouchableOpacity>
-
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -40,5 +41,4 @@ const styles = StyleSheet.create({
     color: '#fff',
     lineHeight: 40,
   },
-
-});
+})

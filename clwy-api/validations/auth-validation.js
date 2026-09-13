@@ -18,8 +18,7 @@ export const signUpSchema = z.object({
     })
     .min(6, '密码至少需要6个字符。')
     .max(20, '密码不能超过20个字符。'),
-  email: z
-    .email('请输入有效的邮箱地址。'),
+  email: z.email('请输入有效的邮箱地址。'),
   nickname: z
     .string({
       required_error: '昵称不能为空。',

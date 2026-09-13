@@ -1,8 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
+import { Link, useRouter } from 'expo-router'
 
 export default function Index() {
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <View style={styles.container}>
@@ -16,32 +16,32 @@ export default function Index() {
         style={styles.link}
         href={{
           pathname: '/courses/[id]',
-          params: { id: 2, title: 'React Native' }
-        }}>
+          params: { id: 2, title: 'React Native' },
+        }}
+      >
         跳转传参（Link 使用 params）
       </Link>
 
       <TouchableOpacity onPress={() => router.navigate('/courses/3?title=Vue.js')}>
-        <Text style={styles.buttonText}>
-          跳转传参（navigate ）
-        </Text>
+        <Text style={styles.buttonText}>跳转传参（navigate ）</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => router.navigate({
-        pathname: '/courses/[id]',
-        params: { id: 4, title: '微信小程序' }
-      })}>
-        <Text style={styles.buttonText}>
-          跳转传参（navigate 使用 params ）
-        </Text>
+      <TouchableOpacity
+        onPress={() =>
+          router.navigate({
+            pathname: '/courses/[id]',
+            params: { id: 4, title: '微信小程序' },
+          })
+        }
+      >
+        <Text style={styles.buttonText}>跳转传参（navigate 使用 params ）</Text>
       </TouchableOpacity>
-
 
       <Link style={styles.link} href="/teachers/1">
         打开教师页（Modal）
       </Link>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#ff7f6f',
   },
-});
+})

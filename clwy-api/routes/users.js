@@ -15,15 +15,15 @@ router.get('/me', async function (req, res) {
   const userRoles = {
     0: {
       name: '免费会员',
-      color: '#d3d7e0'
+      color: '#d3d7e0',
     },
     1: {
       name: '大会员',
-      color: '#f2c802'
+      color: '#f2c802',
     },
     100: {
       name: '管理员',
-      color: '#ff7f6f'
+      color: '#ff7f6f',
     },
   }
   user.roleName = userRoles[user.role].name
@@ -32,7 +32,7 @@ router.get('/me', async function (req, res) {
   const sex = {
     0: '男',
     1: '女',
-    2: '未选择'
+    2: '未选择',
   }
   user.sexName = sex[user.sex]
   success(res, '查询当前用户信息成功。', { user: formatAttachments(req, user) })

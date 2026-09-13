@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native'
 
-export default function Index() {
+export default function Teacher() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>这里是通知列表页</Text>
+      <Text style={styles.title}>这里是老师详情页!</Text>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -18,6 +18,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 40,
     fontWeight: 'bold',
-    color: '#4f9df7',
+    color: '#e29447',
   },
-});
+})

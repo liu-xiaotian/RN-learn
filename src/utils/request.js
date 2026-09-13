@@ -50,7 +50,7 @@ const request = async (url, { method = 'GET', params, body } = {}) => {
   if (!response.ok) {
     // 待完成：登录超时处理
 
-    const { message, errors } = await response.json().catch(() => { })
+    const { message, errors } = await response.json().catch(() => {})
     const error = new Error(message)
     error.status = response.status
     error.errors = errors

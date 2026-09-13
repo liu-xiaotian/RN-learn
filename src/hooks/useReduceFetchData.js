@@ -1,19 +1,18 @@
-import { useEffect, useReducer } from 'react';
-import { get } from '../utils/request';
+import { useEffect, useReducer } from 'react'
+import { get } from '../utils/request'
 
 // 初始状态
 const initialState = {
   data: {},
   loading: true,
   error: false,
-};
-
+}
 
 // 定义 action 类型
-const FETCH_SUCCESS = 'FETCH_SUCCESS';
-const FETCH_ERROR = 'FETCH_ERROR';
-const SET_DATA = 'SET_DATA';
-const RELOAD_START = 'RELOAD_START';
+const FETCH_SUCCESS = 'FETCH_SUCCESS'
+const FETCH_ERROR = 'FETCH_ERROR'
+const SET_DATA = 'SET_DATA'
+const RELOAD_START = 'RELOAD_START'
 
 // 定义 reducer 函数
 const reducer = (state, action) => {
@@ -23,19 +22,19 @@ const reducer = (state, action) => {
         ...state,
         loading: false,
         error: false,
-        data: action.payload
-      };
+        data: action.payload,
+      }
     case FETCH_ERROR:
       return {
         ...state,
         loading: false,
-        error: true
-      };
+        error: true,
+      }
     case SET_DATA:
       return {
         ...state,
-        data: action.payload
-      };
+        data: action.payload,
+      }
     case RELOAD_START:
       return {
         ...state,
@@ -43,9 +42,9 @@ const reducer = (state, action) => {
         error: false,
       }
     default:
-      return state;
+      return state
   }
-};
+}
 
 /**
  * 自定义 Hooks 获取数据
@@ -60,7 +59,7 @@ const reducer = (state, action) => {
  */
 const useFetchData = (url, params = {}) => {
   // 使用 useReducer 初始化
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, initialState)
 
   /**
    * 请求接口
@@ -68,12 +67,12 @@ const useFetchData = (url, params = {}) => {
    */
   const fetchData = async () => {
     try {
-      const { data } = await get(url, params);
-      dispatch({ type: FETCH_SUCCESS, payload: data });
+      const { data } = await get(url, params)
+      dispatch({ type: FETCH_SUCCESS, payload: data })
     } catch (err) {
-      dispatch({ type: FETCH_ERROR });
+      dispatch({ type: FETCH_ERROR })
     }
-  };
+  }
 
   /**
    * 重新加载
@@ -81,29 +80,26 @@ const useFetchData = (url, params = {}) => {
    */
   const onReload = async () => {
     dispatch({ type: RELOAD_START })
-    await fetchData();
-  };
+    await fetchData()
+  }
 
   /**
    * 设置数据
    * @param {object} data - 数据
    */
   const setData = (data) => {
-    dispatch({ type: SET_DATA, payload: data });
+    dispatch({ type: SET_DATA, payload: data })
   }
 
   useEffect(() => {
-    fetchData();
-  }, [url, JSON.stringify(params)]);
+    fetchData()
+  }, [url, JSON.stringify(params)])
 
   return {
     ...state,
     setData,
     onReload,
-  };
-};
+  }
+}
 
-
-export default useFetchData;
-
-
+export default useFetchData

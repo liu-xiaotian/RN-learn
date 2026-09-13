@@ -1,4 +1,4 @@
-import { View, Image, StyleSheet } from 'react-native';
+import { View, Image, StyleSheet } from 'react-native'
 
 export default function App() {
   return (
@@ -8,8 +8,8 @@ export default function App() {
         style={styles.image}
       />
     </View>
-  );
-};
+  )
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
     width: 200,
     height: 200,
   },
-});
+})

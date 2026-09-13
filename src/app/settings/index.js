@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native'
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>这里是搜索页</Text>
+      <Text style={styles.title}>这里是设置页</Text>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -20,4 +20,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#4f9df7',
   },
-});
+})
