@@ -27,6 +27,11 @@ import urlcat from 'urlcat'
  *   body: { login: 'user', password: '123123' }
  * })
  */
+
+//为什么不能省略最后的 = {}：
+// 1. 当你写 request('/api/ping') 时，第二个参数是 undefined，JavaScript 会尝试对 undefined 做解构，
+//    直接抛出 TypeError: Cannot destructure property 'method' of 'undefined' as it is undefined.
+// 2. 加上 = {} 后，当第二参缺失或为 undefined 时，它会先回退成一个空对象 {}，再从中解构出 method、params、body。
 const request = async (url, { method = 'GET', params, body } = {}) => {
   // 完整的接口地址
   const apiUrl = process.env.EXPO_PUBLIC_API_URL
@@ -50,7 +55,7 @@ const request = async (url, { method = 'GET', params, body } = {}) => {
   if (!response.ok) {
     // 待完成：登录超时处理
 
-    const { message, errors } = await response.json().catch(() => {})
+    const { message, errors } = await response.json().catch(() => { })
     const error = new Error(message)
     error.status = response.status
     error.errors = errors

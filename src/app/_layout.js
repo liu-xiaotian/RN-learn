@@ -25,6 +25,7 @@ export default function Layout() {
         headerTitleAlign: 'center', // 安卓标题栏居中
         animation: 'simple_push', // 安卓使用左右切屏
         headerTintColor: '#1f99b0', // 导航栏中文字、按钮、图标的颜色
+        headerTransparent: false,   // 导航栏不透明
         // 标题组件的样式
         headerTitleStyle: {
           fontWeight: '400',
