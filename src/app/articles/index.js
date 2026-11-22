@@ -16,12 +16,14 @@ import NoData from '@/components/shared/NoData'
 
 import { useState } from 'react'
 import { get } from '@/utils/request'
+import useLoadMore from '@/hooks/useLoadMore'
 
 
 export default function Index() {
   const url = '/articles'
   const { data, setData, loading, refreshing, onRefresh, error, onReload } = useFetchData(url)
-  const [page, setPage] = useState(1)
+  // const [page, setPage] = useState(1)
+  const { onEndReached, resetLoadMore, LoadMoreFooter } = useLoadMore(url, 'articles', setData)
   // const { articles } = []
   const { articles } = data
 
@@ -66,22 +68,12 @@ export default function Index() {
   }
 
   /**
-   * 加载更多
+   * 下拉刷新，并重置加载更多状态
    */
-  const onEndReached = async () => {
-    // 页面数 + 1
-    const nextPage = page + 1
-    setPage(nextPage)
-    // console.log(nextPage)
-    // 请求接口
-    const { data } = await get(url, { page: nextPage })
-    // console.log(data)
-    // 将新数据追加到现有列表中  
-    setData((prevData) => ({
-      articles: [...prevData.articles, ...data.articles],
-    }))
+  const handleRefresh = async () => {
+    await onRefresh()
+    resetLoadMore()
   }
-
 
   return (
     <FlatList
@@ -97,10 +89,11 @@ export default function Index() {
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
-          onRefresh={onRefresh}
+          onRefresh={handleRefresh}
           tintColor={'#1f99b0'}
         />
       }
+      ListFooterComponent={LoadMoreFooter}
     />
   )
 }
