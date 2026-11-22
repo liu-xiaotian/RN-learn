@@ -53,6 +53,8 @@ export default function Layout() {
           headerLeft: () => <CloseButton />,
         }}
       />
+
+      <Stack.Screen name="articles/[id]" options={{ title: '通知详情' }} />
     </Stack>
   )
 }
