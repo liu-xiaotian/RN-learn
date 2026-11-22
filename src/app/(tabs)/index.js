@@ -13,11 +13,12 @@ import Loading from '@/components/shared/Loading'
 import NetworkError from '@/components/shared/NetworkError'
 import Slides from '@/components/(tabs)/index/Slides'
 import CoursesList from '@/components/(tabs)/index/CoursesList'
+import { RefreshControl } from 'react-native'
 
 
 export default function Index() {
   const url = '/'
-  const { data, loading, error, onReload } = useFetchData(url)
+  const { data, loading, error, refreshing, onReload, onRefresh } = useFetchData(url)
   // console.log('首页数据', data, loading, error)
   const { recommendedCourses, likesCourses, introductoryCourses } = data
 
@@ -32,7 +33,17 @@ export default function Index() {
   }
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          tintColor={'#1f99b0'}
+        />
+      }
+
+    >
       {/* 推荐的课程 */}
       <Slides courses={recommendedCourses} />
       <CoursesList courses={likesCourses} title="人气视频课程" />
