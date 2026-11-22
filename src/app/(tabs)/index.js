@@ -1,73 +1,146 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
-import { Link, useRouter } from 'expo-router'
+import {
+  ScrollView,
+  FlatList,
+  View,
+  Text,
+  StyleSheet,
+  TouchableWithoutFeedback,
+} from 'react-native'
+import { Image } from 'expo-image'
+import { Link } from 'expo-router'
 import useFetchData from '@/hooks/useFetchData'
+import Loading from '@/components/shared/Loading'
+import NetworkError from '@/components/shared/NetworkError'
+
 
 export default function Index() {
   const url = '/'
-  const { data, loading, error, onRefresh } = useFetchData(url)
-  console.log('首页数据', data, loading, error)
-  const router = useRouter()
+  const { data, loading, error, onReload } = useFetchData(url)
+  // console.log('首页数据', data, loading, error)
+  const { recommendedCourses, likesCourses, introductoryCourses } = data
+
+  // 加载中
+  if (loading) {
+    return <Loading />
+  }
+
+  // 网络错误
+  if (error) {
+    return <NetworkError onReload={onReload} />
+  }
+
+  /**
+   * 渲染列表中的每个课程
+   * @param item
+   * @param index
+   */
+  const rederItem = ({ item, index }) => (
+    <Link asChild href={{ pathname: `/courses/[id]`, params: { id: 1 } }}>
+      <TouchableWithoutFeedback>
+        <View style={[styles.course, index === 0 ? styles.first : null, index === recommendedCourses.length - 1 ? styles.last : null]}>
+          <Image
+            source={{
+              // uri: `${process.env.EXPO_PUBLIC_API_URL}/uploads/images/SCR-20261122-kwlr.png`,
+              uri: item.image,
+            }}
+            style={styles.image}
+          />
+          <View style={styles.content}>
+            <Text style={styles.name} numberOfLines={1}>
+              {item.name}
+            </Text>
+            <Text style={styles.category}>课程分类</Text>
+            <View style={styles.userWrapper}>
+              <Image
+                source={{
+                  uri: item.avatar,
+                }}
+                style={styles.avatar}
+              />
+              <View style={styles.userInfo}>
+                <Text style={styles.nickname}>{item.user.nickname}</Text>
+                <Text style={styles.company} numberOfLines={2}>
+                  {item.user.company}
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </TouchableWithoutFeedback>
+    </Link >
+  )
 
   return (
-    <View style={styles.container}>
-      {/* <Stack.Screen options={{ title: '首页' }} /> */}
-      <Text style={styles.title}>这里是首页</Text>
-
-      <Link style={styles.link} href="/courses/1?title=Node.js">
-        跳转传参（Link）
-      </Link>
-      <Link
-        style={styles.link}
-        href={{
-          pathname: '/courses/[id]',
-          params: { id: 2, title: 'React Native' },
-        }}
-      >
-        跳转传参（Link 使用 params）
-      </Link>
-
-      <TouchableOpacity onPress={() => router.navigate('/courses/3?title=Vue.js')}>
-        <Text style={styles.buttonText}>跳转传参（navigate ）</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() =>
-          router.navigate({
-            pathname: '/courses/[id]',
-            params: { id: 4, title: '微信小程序' },
-          })
-        }
-      >
-        <Text style={styles.buttonText}>跳转传参（navigate 使用 params ）</Text>
-      </TouchableOpacity>
-
-      <Link style={styles.link} href="/teachers/1">
-        打开教师页（Modal）
-      </Link>
-    </View>
+    <ScrollView style={styles.container}>
+      {/* 推荐的课程 */}
+      <View style={styles.slides}>
+        <FlatList
+          data={recommendedCourses}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={rederItem}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+    </ScrollView>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff'
   },
-  title: {
-    fontSize: 40,
+  slides: {
+    marginTop: 10,
+    marginBottom: 16,
+  },
+  course: {
+    marginRight: 8,
+  },
+  image: {
+    width: 320,
+    height: 145,
+    borderRadius: 10,
+  },
+  content: {
+    paddingLeft: 10,
+  },
+  name: {
+    width: 305,
+    marginTop: 7,
     fontWeight: 'bold',
-    color: '#e29447',
+    fontSize: 13,
   },
-  link: {
-    marginTop: 20,
-    fontSize: 20,
-    color: '#1f99b0',
+  category: {
+    marginTop: 6,
+    fontSize: 8,
   },
-  buttonText: {
-    marginTop: 20,
-    fontSize: 20,
-    color: '#ff7f6f',
+  userWrapper: {
+    marginTop: 15,
+    flexDirection: 'row',
+  },
+  avatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+  },
+  userInfo: {
+    marginLeft: 10,
+  },
+  nickname: {
+    fontSize: 11,
+  },
+  company: {
+    width: 100,
+    marginTop: 2,
+    fontSize: 10,
+    color: '#777',
+  },
+  first: {
+    marginLeft: 10,
+  },
+  last: {
+    marginRight: 10,
   },
 })
